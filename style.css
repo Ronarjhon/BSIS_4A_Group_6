@@ -1,0 +1,221 @@
+/* Base styles */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4f6f9; /* Unified background */
+}
+
+/* SIDEBAR */
+.sidebar {
+  height: 100vh;
+  width: 250px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background-color: #1e1e2d;
+  color: #fff;
+  padding-top: 20px;
+  transition: all 0.3s;
+}
+
+.sidebar h4 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 600;
+  color: #00aaff;
+}
+
+.sidebar a {
+  display: block;
+  text-decoration: none;
+  color: #cfcfcf;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin: 3px 10px;
+  transition: all 0.2s ease-in-out;
+}
+
+.sidebar a:hover, .sidebar a.active {
+  background-color: #00aaff;
+  color: white;
+}
+
+.submenu {
+  padding-left: 20px;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  margin-left: 260px;
+  padding: 30px;
+  position: relative;
+  min-height: 100vh;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  background-color: #fff;
+}
+
+.card h5 {
+  color: #333;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background-color: #00aaff;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #008ecc;
+}
+
+/* QR BOX TOP-RIGHT */
+.qr-box {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 140px;
+  height: 160px;
+  background: #fff;
+  border: 2px dashed #00aaff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 10px;
+}
+
+.qr-box small {
+  color: #666;
+  font-size: 12px;
+}
+
+.download-btn {
+  margin-top: 8px;
+  font-size: 13px;
+  padding: 4px 8px;
+}
+
+/* Move down cards to show QR clearly */
+.content-section {
+  margin-top: 200px;
+}
+
+/* ===========================================
+   MOBILE (CELLPHONE) VIEW ADJUSTMENTS
+   =========================================== */
+
+@media (max-width: 768px) {
+  /* Sidebar adjustments for mobile */
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    display: none; /* Hidden by default */
+    transition: 0.3s;
+  }
+
+  .sidebar.show {
+    display: block; /* Show when toggled */
+  }
+
+  /* Main content adjustments */
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+    padding-top: 60px; /* Space for toggle button */
+  }
+
+  /* QR Box repositioning */
+  .qr-box {
+    position: static;
+    margin: 20px auto;
+    width: 120px;
+    height: 140px;
+  }
+
+  .qr-box img {
+    width: 80px;
+    height: 80px;
+  }
+
+  /* Content section adjustments */
+  .content-section {
+    margin-top: 20px;
+  }
+
+  /* Cards stack vertically on mobile */
+  .row .col-md-4 {
+    margin-bottom: 20px;
+  }
+
+  /* Toggle button for sidebar */
+  .menu-toggle {
+    display: block;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background-color: #1e1e2d;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 1000; /* Ensure it's on top */
+    border-radius: 5px;
+    font-size: 18px;
+  }
+
+  /* Adjust headings and text for smaller screens */
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+
+  /* Card adjustments */
+  .card {
+    padding: 20px;
+  }
+
+  .card h5 {
+    font-size: 1.1rem;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+  }
+}
+
+/* Hide toggle on desktop */
+@media (min-width: 769px) {
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* Additional breakpoint for tablets */
+@media (max-width: 992px) and (min-width: 769px) {
+  .main-content {
+    margin-left: 0;
+    padding: 25px;
+  }
+
+  .qr-box {
+    position: static;
+    margin: 20px auto;
+    width: 130px;
+    height: 150px;
+  }
+
+  .content-section {
+    margin-top: 20px;
+  }
+}

@@ -1,0 +1,11 @@
+{
+    "name": "justi/cpstone",
+    "autoload": {
+        "psr-4": {
+            "Justi\\Cpstone\\": "src/"
+        }
+    },
+    "require": {
+        "phpoffice/phpspreadsheet": "^2.1"
+    }
+}
